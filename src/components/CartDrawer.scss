@@ -1,0 +1,731 @@
+@use '../styles/tokens' as *;
+@use '../styles/mixins' as *;
+
+.vera-cart-root {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+
+  &[data-open='true'] {
+    pointer-events: auto;
+
+    .vera-cart-backdrop {
+      opacity: 1;
+    }
+
+    .vera-cart-drawer {
+      transform: translateX(0);
+    }
+  }
+}
+
+.vera-cart-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.56);
+  backdrop-filter: blur(0.625rem);
+  -webkit-backdrop-filter: blur(0.625rem);
+  opacity: 0;
+  transition: opacity $transition-smooth;
+}
+
+.vera-cart-drawer {
+  @include glass-light(1.75rem);
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  inset-inline-end: 0;
+  width: min(100vw, 31rem);
+  background: rgba(250, 249, 246, 0.94);
+  border-inline-start: 0.0625rem solid $border-glass-white;
+  box-shadow: -1rem 0 4rem rgba(15, 23, 42, 0.24);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(105%);
+  transition: transform $transition-smooth;
+
+  [dir='rtl'] & {
+    transform: translateX(-105%);
+  }
+
+  .vera-cart-root[data-open='true'] & {
+    transform: translateX(0);
+  }
+
+  &__header {
+    padding: 1.25rem 1.35rem;
+    border-bottom: 0.0625rem solid $border-light;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  &__title-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    color: $color-obsidian;
+  }
+
+  &__title {
+    font-size: 1.2rem;
+    font-weight: 800;
+  }
+
+  &__close {
+    width: 2.35rem;
+    height: 2.35rem;
+    border-radius: $radius-pill;
+    background: rgba(15, 23, 42, 0.06);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: $color-obsidian;
+    transition: background-color $transition-fast, color $transition-fast;
+
+    &:hover {
+      background: $color-obsidian;
+      color: $color-alabaster;
+    }
+  }
+
+  &__body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.25rem 1.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+  }
+
+  &__footer {
+    padding: 1.15rem 1.35rem 1.35rem;
+    border-top: 0.0625rem solid $border-light;
+    background: rgba(255, 255, 255, 0.72);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
+
+.vera-cart-empty {
+  margin: auto 0;
+  padding: 2.5rem 1.25rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  color: $color-slate;
+
+  &__icon {
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: $radius-pill;
+    background: $color-ivory;
+    color: $color-gold;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  h3 {
+    color: $color-obsidian;
+    font-size: 1.125rem;
+  }
+
+  p {
+    font-size: 0.9rem;
+    max-width: 28ch;
+  }
+}
+
+.vera-cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.vera-cart-item {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  gap: 0.875rem;
+  padding: 0.85rem;
+  border-radius: $radius-lg;
+  background: $color-studio-white;
+  border: 0.0625rem solid $border-light;
+  box-shadow: $shadow-subtle;
+
+  @include mobile {
+    grid-template-columns: 4.25rem minmax(0, 1fr);
+    gap: 0.65rem;
+    padding: 0.65rem;
+  }
+
+  &__img {
+    width: 5rem;
+    height: 5.5rem;
+    border-radius: $radius-md;
+    object-fit: cover;
+
+    @include mobile {
+      width: 4.25rem;
+      height: 4.5rem;
+    }
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  &__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  &__name {
+    font-size: 0.925rem;
+    font-weight: 700;
+    color: $color-obsidian;
+    line-height: 1.3;
+  }
+
+  &__remove {
+    color: $color-stone;
+    padding: 0.25rem;
+    border-radius: $radius-xs;
+
+    &:hover {
+      color: $color-burgundy;
+      background: rgba(127, 29, 29, 0.08);
+    }
+  }
+
+  &__variants {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  &__variant-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: $radius-pill;
+    background: $color-ivory;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: $color-slate;
+  }
+
+  &__color-dot {
+    @include swatch-theme-vars;
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: $radius-pill;
+    background-color: var(--swatch-color);
+    border: 0.0625rem solid rgba(15, 23, 42, 0.2);
+  }
+
+  &__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+  }
+
+  &__qty {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.2rem 0.4rem;
+    border-radius: $radius-pill;
+    background: $color-ivory;
+
+    button {
+      width: 1.5rem;
+      height: 1.5rem;
+      border-radius: $radius-pill;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: $color-obsidian;
+
+      &:hover {
+        background: $color-studio-white;
+      }
+    }
+
+    span {
+      font-family: $font-display;
+      font-weight: 700;
+      font-size: 0.85rem;
+      min-width: 1.15rem;
+      text-align: center;
+    }
+  }
+
+  &__price {
+    font-family: $font-display;
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: $color-obsidian;
+  }
+}
+
+.vera-cart-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  &__top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  &__back-btn {
+    padding: 0.42rem 0.9rem;
+    border-radius: $radius-pill;
+    background: rgba(15, 23, 42, 0.06);
+    color: $color-obsidian;
+    font-size: 0.825rem;
+    font-weight: 700;
+    transition: background-color $transition-fast, color $transition-fast;
+
+    &:hover {
+      background: $color-obsidian;
+      color: $color-alabaster;
+    }
+  }
+
+  &__total-pill {
+    padding: 0.35rem 0.85rem;
+    border-radius: $radius-pill;
+    background: $color-gold-glow;
+    color: $color-gold;
+    font-family: $font-display;
+    font-size: 0.85rem;
+    font-weight: 800;
+  }
+
+  &__subtitle {
+    font-size: 0.875rem;
+    color: $color-slate;
+    line-height: 1.55;
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  &__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.825rem;
+    font-weight: 700;
+    color: $color-obsidian;
+  }
+
+  &__input,
+  &__textarea {
+    width: 100%;
+    padding: 0.75rem 0.9rem;
+    border-radius: $radius-md;
+    background: $color-studio-white;
+    border: 0.0625rem solid rgba(15, 23, 42, 0.14);
+    font-size: 0.9rem;
+    color: $color-obsidian;
+    transition: border-color $transition-fast, box-shadow $transition-fast;
+
+    &::placeholder {
+      color: $color-stone;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: $color-gold;
+      box-shadow: 0 0 0 0.1875rem rgba(180, 83, 9, 0.14);
+    }
+  }
+
+  &__textarea {
+    resize: vertical;
+    min-height: 4.75rem;
+  }
+
+  &__contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  &__contact-btn {
+    padding: 0.75rem 0.9rem;
+    border-radius: $radius-md;
+    background: $color-studio-white;
+    border: 0.0625rem solid $border-light;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    font-family: $font-display;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: $color-slate;
+    transition: background-color $transition-fast, color $transition-fast, border-color $transition-fast;
+
+    &:hover {
+      border-color: $color-obsidian;
+      color: $color-obsidian;
+    }
+
+    &[data-active='true'] {
+      background: $color-obsidian;
+      color: $color-gold-pale;
+      border-color: $color-obsidian;
+    }
+  }
+
+  &__error {
+    padding: 0.7rem 0.9rem;
+    border-radius: $radius-md;
+    background: rgba(127, 29, 29, 0.09);
+    border: 0.0625rem solid rgba(127, 29, 29, 0.25);
+    color: $color-burgundy;
+    font-size: 0.825rem;
+    font-weight: 600;
+  }
+}
+
+.vera-cart-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+
+  &__title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: $color-obsidian;
+  }
+}
+
+.vera-cart-cities {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+
+  @include mobile {
+    gap: 0.4rem;
+  }
+}
+
+.vera-cart-city-btn {
+  padding: 0.7rem 0.6rem;
+  border-radius: $radius-md;
+  background: $color-studio-white;
+  border: 0.0625rem solid $border-light;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  text-align: center;
+  transition: border-color $transition-fast, background-color $transition-fast;
+
+  @include mobile {
+    padding: 0.55rem 0.35rem;
+  }
+
+  strong {
+    font-size: 0.875rem;
+    color: $color-obsidian;
+
+    @include mobile {
+      font-size: 0.78rem;
+    }
+  }
+
+  span {
+    font-size: 0.76rem;
+    color: $color-gold;
+    font-weight: 700;
+
+    @include mobile {
+      font-size: 0.68rem;
+    }
+  }
+
+  &[data-active='true'] {
+    background: $color-obsidian;
+    border-color: $color-obsidian;
+
+    strong {
+      color: $color-alabaster;
+    }
+
+    span {
+      color: $color-gold-bright;
+    }
+  }
+}
+
+.vera-cart-payments {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.vera-cart-payment-btn {
+  padding: 0.75rem 0.95rem;
+  border-radius: $radius-md;
+  background: $color-studio-white;
+  border: 0.0625rem solid $border-light;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  text-align: start;
+  transition: border-color $transition-fast, background-color $transition-fast;
+
+  strong {
+    font-size: 0.9rem;
+    color: $color-obsidian;
+  }
+
+  span {
+    font-size: 0.76rem;
+    color: $color-stone;
+  }
+
+  &[data-active='true'] {
+    background: rgba(180, 83, 9, 0.09);
+    border-color: $color-gold;
+
+    strong {
+      color: $color-gold;
+    }
+  }
+}
+
+.vera-cart-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+
+  &__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.875rem;
+    color: $color-slate;
+
+    strong {
+      font-family: $font-display;
+      color: $color-obsidian;
+    }
+  }
+
+  &__delivery {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  &__total {
+    padding-top: 0.55rem;
+    border-top: 0.0625rem solid $border-light;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: $color-obsidian;
+
+    strong {
+      font-family: $font-display;
+      font-size: 1.25rem;
+      color: $color-gold;
+    }
+  }
+}
+
+.vera-cart-checkout-btn {
+  width: 100%;
+  padding: 0.95rem 1.5rem;
+  border-radius: $radius-pill;
+  background: linear-gradient(135deg, $color-gold, $color-gold-bright);
+  color: $color-studio-white;
+  font-size: 0.975rem;
+  font-weight: 800;
+  box-shadow: $shadow-gold;
+  transition: transform $transition-fast, box-shadow $transition-fast;
+
+  &:hover {
+    transform: translateY(-0.125rem);
+    box-shadow: 0 1rem 2.25rem rgba(180, 83, 9, 0.32);
+  }
+}
+
+.vera-cart-ticket {
+  padding: 1.5rem;
+  border-radius: $radius-xl;
+  background: $color-studio-white;
+  border: 0.0625rem solid $border-gold;
+  box-shadow: $shadow-card;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.9rem;
+
+  &__icon {
+    color: $color-emerald;
+  }
+
+  &__badge {
+    padding: 0.3rem 0.85rem;
+    border-radius: $radius-pill;
+    background: rgba(6, 95, 70, 0.1);
+    color: $color-emerald;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  &__title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: $color-obsidian;
+  }
+
+  &__number-box {
+    width: 100%;
+    padding: 0.95rem;
+    border-radius: $radius-md;
+    background: $color-obsidian;
+    color: $color-alabaster;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+
+    span {
+      font-size: 0.78rem;
+      color: rgba(250, 249, 246, 0.75);
+    }
+
+    strong {
+      font-family: $font-display;
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: $color-gold-bright;
+    }
+  }
+
+  &__meta {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.85rem;
+    border-radius: $radius-md;
+    background: $color-ivory;
+
+    div {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+
+      span {
+        color: $color-stone;
+        flex-shrink: 0;
+      }
+
+      strong {
+        color: $color-obsidian;
+        text-align: end;
+      }
+    }
+  }
+
+  &__address-row {
+    align-items: flex-start;
+  }
+
+  &__items {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    text-align: start;
+  }
+
+  &__items-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: $color-stone;
+  }
+
+  &__item-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.825rem;
+    color: $color-slate;
+
+    strong {
+      font-family: $font-display;
+      color: $color-obsidian;
+      white-space: nowrap;
+    }
+  }
+
+  &__actions {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    margin-top: 0.35rem;
+  }
+
+  &__orders-btn {
+    width: 100%;
+    padding: 0.85rem 1.25rem;
+    border-radius: $radius-pill;
+    background: linear-gradient(135deg, $color-gold, $color-gold-bright);
+    color: $color-studio-white;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    box-shadow: $shadow-gold;
+  }
+
+  &__continue {
+    width: 100%;
+    padding: 0.85rem 1.25rem;
+    border-radius: $radius-pill;
+    background: $color-obsidian;
+    color: $color-alabaster;
+    font-weight: 700;
+
+    &:hover {
+      background: $color-obsidian-soft;
+    }
+  }
+}

@@ -1,0 +1,13 @@
+.vera-app {
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.vera-main {
+  width: 100%;
+  max-width: none;
+  flex: 1;
+}

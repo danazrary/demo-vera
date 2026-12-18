@@ -1,0 +1,341 @@
+@use '../styles/tokens' as *;
+@use '../styles/mixins' as *;
+
+.vera-showcase {
+  @include section-full;
+  padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(1.5rem, 3vw, 2.5rem);
+  background: linear-gradient(180deg, $color-ivory 0%, $color-alabaster 100%);
+
+  @include tablet {
+    padding-block: 2.5rem 2rem;
+  }
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.625rem;
+    margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+
+    @include tablet {
+      gap: 0.55rem;
+      margin-bottom: 1.5rem;
+    }
+  }
+
+  &__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: $radius-pill;
+    background: $color-gold-glow;
+    color: $color-gold;
+    font-size: 0.8125rem;
+    font-weight: 700;
+
+    @include mobile {
+      font-size: 0.72rem;
+      padding: 0.25rem 0.7rem;
+    }
+  }
+
+  &__title {
+    font-size: clamp(1.65rem, 3vw, 2.75rem);
+    font-weight: 800;
+    color: $color-obsidian;
+    line-height: 1.2;
+
+    @include mobile {
+      font-size: 1.375rem;
+    }
+  }
+
+  &__subtitle {
+    font-size: 1rem;
+    color: $color-slate;
+    max-width: 56ch;
+
+    @include mobile {
+      font-size: 0.85rem;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: clamp(0.875rem, 1.5vw, 1.5rem);
+
+    @include laptop {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include tablet {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+  }
+
+  &__card {
+    position: relative;
+    grid-column: span 2;
+    min-height: 23rem;
+    border-radius: $radius-lg;
+    overflow: hidden;
+    text-align: start;
+    box-shadow: $shadow-card;
+    border: 0.0625rem solid rgba(15, 23, 42, 0.08);
+    background: $color-obsidian;
+    transition: transform $transition-smooth, box-shadow $transition-smooth;
+
+    &[data-featured='true'] {
+      grid-column: span 3;
+      min-height: 26rem;
+
+      @include laptop {
+        grid-column: span 1;
+        min-height: 22rem;
+      }
+
+      @include tablet {
+        min-height: 12rem;
+      }
+    }
+
+    @include laptop {
+      grid-column: span 1;
+      min-height: 20rem;
+
+      &[data-category='accessories'] {
+        grid-column: span 2;
+      }
+    }
+
+    @include tablet {
+      grid-column: span 1;
+      min-height: 12rem;
+      border-radius: $radius-md;
+
+      &[data-category='deals'] {
+        grid-column: 1 / -1;
+        min-height: 12.5rem;
+      }
+
+      &[data-category='accessories'] {
+        grid-column: span 1;
+      }
+    }
+
+    &:hover {
+      transform: translateY(-0.375rem);
+      box-shadow: $shadow-elevated;
+
+      .vera-showcase__card-img {
+        transform: scale(1.08);
+      }
+
+      .vera-showcase__card-cta {
+        background: $color-gold;
+        color: $color-studio-white;
+        border-color: $color-gold;
+      }
+    }
+  }
+
+  &__card-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.9s $ease-luxury;
+  }
+
+  &__card-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(15, 23, 42, 0.14) 0%,
+      rgba(15, 23, 42, 0.38) 45%,
+      rgba(15, 23, 42, 0.9) 100%
+    );
+  }
+
+  &__card-body {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    padding: clamp(1.25rem, 2vw, 2rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: $color-alabaster;
+
+    @include mobile {
+      padding: 1rem;
+    }
+  }
+
+  &__card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  &__count-pill {
+    @include glass-dark(0.75rem);
+    padding: 0.35rem 0.85rem;
+    border-radius: $radius-pill;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: $color-alabaster;
+
+    @include mobile {
+      padding: 0.22rem 0.55rem;
+      font-size: 0.68rem;
+    }
+  }
+
+  &__deal-pill {
+    padding: 0.35rem 0.85rem;
+    border-radius: $radius-pill;
+    background: linear-gradient(135deg, $color-gold, $color-gold-bright);
+    color: $color-studio-white;
+    font-family: $font-display;
+    font-size: 0.8rem;
+    font-weight: 700;
+    box-shadow: $shadow-gold;
+
+    @include mobile {
+      padding: 0.22rem 0.55rem;
+      font-size: 0.68rem;
+    }
+  }
+
+  &__card-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+
+    @include mobile {
+      gap: 0.3rem;
+    }
+  }
+
+  &__card-title {
+    font-size: clamp(1.375rem, 2.2vw, 2rem);
+    font-weight: 800;
+    line-height: 1.2;
+
+    @include mobile {
+      font-size: 1.05rem;
+    }
+  }
+
+  &__card-tagline {
+    font-size: 0.925rem;
+    color: rgba(250, 249, 246, 0.84);
+    max-width: 38ch;
+
+    @include mobile {
+      font-size: 0.78rem;
+      line-height: 1.35;
+
+      .vera-showcase__card:not([data-category='deals']) & {
+        display: none;
+      }
+    }
+  }
+
+  &__card-cta {
+    @include glass-dark(0.75rem);
+    margin-top: 0.35rem;
+    padding: 0.475rem 1.05rem;
+    border-radius: $radius-pill;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: $color-alabaster;
+    transition: background-color $transition-fast, color $transition-fast, border-color $transition-fast;
+
+    @include mobile {
+      margin-top: 0.15rem;
+      padding: 0.3rem 0.65rem;
+      font-size: 0.7rem;
+    }
+  }
+
+  &__cue-wrap {
+    position: sticky;
+    bottom: 1.25rem;
+    z-index: 25;
+    display: flex;
+    justify-content: center;
+    margin-top: clamp(1.75rem, 3vw, 2.75rem);
+    pointer-events: none;
+
+    @include tablet {
+      bottom: 0.75rem;
+      margin-top: 1.15rem;
+    }
+  }
+
+  &__scroll-cue {
+    pointer-events: auto;
+    @include glass-light(1.25rem);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.8rem 1.45rem;
+    border-radius: $radius-pill;
+    border: 0.0625rem solid $border-gold;
+    box-shadow: $shadow-elevated;
+    color: $color-obsidian;
+    font-size: 0.925rem;
+    font-weight: 700;
+    transition: transform $transition-fast, box-shadow $transition-fast;
+
+    &:hover {
+      transform: translateY(-0.1875rem);
+      box-shadow: 0 1.25rem 3rem rgba(180, 83, 9, 0.22);
+    }
+
+    @include mobile {
+      width: 100%;
+      justify-content: center;
+      font-size: 0.75rem;
+      padding: 0.55rem 0.85rem;
+      gap: 0.45rem;
+    }
+  }
+
+  &__cue-icon {
+    width: 1.85rem;
+    height: 1.85rem;
+    border-radius: $radius-pill;
+    background: $color-obsidian;
+    color: $color-gold-bright;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    animation: cueBounce 2s infinite ease-in-out;
+
+    @include mobile {
+      width: 1.45rem;
+      height: 1.45rem;
+    }
+  }
+}
+
+@keyframes cueBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(0.25rem);
+  }
+}

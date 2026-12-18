@@ -1,0 +1,89 @@
+@use './tokens' as *;
+
+@mixin glass-light($blur: 1.25rem) {
+  background: $glass-light;
+  backdrop-filter: blur($blur) saturate(160%);
+  -webkit-backdrop-filter: blur($blur) saturate(160%);
+  border: 0.0625rem solid $border-glass-white;
+}
+
+@mixin glass-dark($blur: 1.25rem) {
+  background: $glass-dark;
+  backdrop-filter: blur($blur) saturate(150%);
+  -webkit-backdrop-filter: blur($blur) saturate(150%);
+  border: 0.0625rem solid rgba(255, 255, 255, 0.14);
+}
+
+@mixin section-full {
+  width: 100%;
+  max-width: none;
+  padding-inline: $edge-padding;
+}
+
+@mixin mobile {
+  @media (max-width: $bp-mobile) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (max-width: $bp-tablet) {
+    @content;
+  }
+}
+
+@mixin laptop {
+  @media (max-width: $bp-laptop) {
+    @content;
+  }
+}
+
+@mixin wide {
+  @media (min-width: $bp-wide) {
+    @content;
+  }
+}
+
+@mixin swatch-theme-vars {
+  &[data-swatch='obsidian'] {
+    --swatch-hue: 222deg;
+    --swatch-color: #0f172a;
+    --swatch-glow: rgba(15, 23, 42, 0.24);
+    --swatch-filter: contrast(1.06) saturate(0.92);
+  }
+
+  &[data-swatch='gold'] {
+    --swatch-hue: 32deg;
+    --swatch-color: #b45309;
+    --swatch-glow: rgba(180, 83, 9, 0.3);
+    --swatch-filter: sepia(0.18) saturate(1.18) brightness(1.02);
+  }
+
+  &[data-swatch='silver'] {
+    --swatch-hue: 214deg;
+    --swatch-color: #94a3b8;
+    --swatch-glow: rgba(148, 163, 184, 0.34);
+    --swatch-filter: saturate(0.75) brightness(1.05) contrast(1.02);
+  }
+
+  &[data-swatch='emerald'] {
+    --swatch-hue: 162deg;
+    --swatch-color: #065f46;
+    --swatch-glow: rgba(6, 95, 70, 0.28);
+    --swatch-filter: hue-rotate(-14deg) saturate(1.12);
+  }
+
+  &[data-swatch='burgundy'] {
+    --swatch-hue: 355deg;
+    --swatch-color: #7f1d1d;
+    --swatch-glow: rgba(127, 29, 29, 0.28);
+    --swatch-filter: sepia(0.14) hue-rotate(-12deg) saturate(1.2);
+  }
+
+  &[data-swatch='sand'] {
+    --swatch-hue: 38deg;
+    --swatch-color: #c2a878;
+    --swatch-glow: rgba(194, 168, 120, 0.34);
+    --swatch-filter: sepia(0.22) brightness(1.04) saturate(0.95);
+  }
+}

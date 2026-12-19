@@ -5,6 +5,7 @@ import { CATEGORIES } from '../data/categories';
 import { PRODUCTS } from '../data/products';
 import ProductCard from './ProductCard';
 import { sortProducts } from './MixedCatalog';
+import { buildUnsplashUrl } from '../utils/imageUrl';
 import './CategoryStorefront.scss';
 
 const INITIAL_FILTERS = {
@@ -376,8 +377,12 @@ export default function CategoryStorefront({
         <div className="vera-storefront__hero-visual">
           <img
             src={category.heroImage}
+            srcSet={`${buildUnsplashUrl(category.heroImage, 750, 75)} 750w, ${buildUnsplashUrl(category.heroImage, 1200, 80)} 1200w`}
+            sizes="(max-width: 64rem) 100vw, 50vw"
             alt={localize(category.title)}
             className="vera-storefront__hero-img"
+            fetchPriority="high"
+            decoding="async"
           />
           <div className="vera-storefront__hero-badge">
             <span>VERA</span>

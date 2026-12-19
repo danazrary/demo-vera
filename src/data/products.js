@@ -453,7 +453,7 @@ export const PRODUCTS = [
     discountPercent: 32,
     createdAt: 20261205,
     image:
-      'https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=900&q=85',
+      'https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=640&q=75',
     colors: ['obsidian', 'sand', 'burgundy'],
     sizes: ['S', 'M', 'L'],
     attributes: {
@@ -516,7 +516,7 @@ export const PRODUCTS = [
     discountPercent: 0,
     createdAt: 20261204,
     image:
-      'https://images.unsplash.com/photo-1587017539504-67cfbddac569?auto=format&fit=crop&w=900&q=85',
+      'https://images.unsplash.com/photo-1587017539504-67cfbddac569?auto=format&fit=crop&w=640&q=75',
     colors: ['emerald', 'silver', 'obsidian'],
     sizes: ['50ml', '100ml'],
     attributes: {
@@ -580,7 +580,7 @@ export const PRODUCTS = [
     discountPercent: 30,
     createdAt: 20261203,
     image:
-      'https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?auto=format&fit=crop&w=900&q=85',
+      'https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?auto=format&fit=crop&w=640&q=75',
     colors: ['obsidian', 'gold', 'emerald'],
     sizes: ['42mm', '44mm'],
     attributes: {
@@ -706,7 +706,7 @@ export const PRODUCTS = [
     discountPercent: 0,
     createdAt: 20261201,
     image:
-      'https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=900&q=85',
+      'https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=640&q=75',
     colors: ['obsidian', 'burgundy', 'sand'],
     sizes: ['S', 'M'],
     attributes: {
@@ -769,7 +769,7 @@ export const PRODUCTS = [
     discountPercent: 31,
     createdAt: 20261128,
     image:
-      'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85',
+      'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=640&q=75',
     colors: ['obsidian', 'sand', 'emerald'],
     sizes: ['M', 'L'],
     attributes: {
@@ -896,7 +896,7 @@ export const PRODUCTS = [
     discountPercent: 20,
     createdAt: 20261120,
     image:
-      'https://images.unsplash.com/photo-1539874754764-5a96559165b0?auto=format&fit=crop&w=900&q=85',
+      'https://images.unsplash.com/photo-1539874754764-5a96559165b0?auto=format&fit=crop&w=640&q=75',
     colors: ['emerald', 'silver', 'gold'],
     sizes: ['38mm', '42mm'],
     attributes: {
@@ -959,7 +959,7 @@ export const PRODUCTS = [
     discountPercent: 0,
     createdAt: 20261118,
     image:
-      'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=85',
+      'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=640&q=75',
     colors: ['gold', 'silver', 'obsidian'],
     sizes: ['S', 'M', 'L'],
     attributes: {
@@ -1022,7 +1022,7 @@ export const PRODUCTS = [
     discountPercent: 0,
     createdAt: 20261114,
     image:
-      'https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&w=900&q=85',
+      'https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&w=640&q=75',
     colors: ['sand', 'obsidian', 'emerald'],
     sizes: ['S', 'M', 'L'],
     attributes: {
@@ -1085,7 +1085,7 @@ export const PRODUCTS = [
     discountPercent: 34,
     createdAt: 20261110,
     image:
-      'https://images.unsplash.com/photo-1563170351-be82bc888aa4?auto=format&fit=crop&w=900&q=85',
+      'https://images.unsplash.com/photo-1563170351-be82bc888aa4?auto=format&fit=crop&w=640&q=75',
     colors: ['silver', 'sand', 'emerald'],
     sizes: ['50ml', '100ml'],
     attributes: {

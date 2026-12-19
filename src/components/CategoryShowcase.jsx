@@ -2,6 +2,7 @@ import { ArrowDown, Sparkles } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { CATEGORIES } from '../data/categories';
 import { PRODUCTS } from '../data/products';
+import { buildUnsplashUrl } from '../utils/imageUrl';
 import './CategoryShowcase.scss';
 
 export default function CategoryShowcase({ onSelectCategory, onScrollToCatalog }) {
@@ -41,9 +42,12 @@ export default function CategoryShowcase({ onSelectCategory, onScrollToCatalog }
             >
               <img
                 src={category.cardImage}
+                srcSet={`${buildUnsplashUrl(category.cardImage, 480, 75)} 480w, ${buildUnsplashUrl(category.cardImage, 750, 75)} 750w`}
+                sizes="(max-width: 48rem) 50vw, 33vw"
                 alt={localize(category.title)}
                 className="vera-showcase__card-img"
                 loading="lazy"
+                decoding="async"
               />
               <div className="vera-showcase__card-scrim" aria-hidden="true" />
               <div className="vera-showcase__card-body">

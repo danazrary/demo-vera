@@ -30,9 +30,9 @@ export const CATEGORIES = [
     id: 'deals',
     isHighlighted: true,
     cardImage:
-      'https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=1200&q=85',
+      'https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=750&q=75',
     heroImage:
-      'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1400&q=85',
+      'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=80',
     title: {
       'ku-sorani': 'داشکاندنەکانی کۆتایی هەفتە',
       'ku-badini': 'داشکاندنێن دووماهیا حەفتیێ',
@@ -113,9 +113,9 @@ export const CATEGORIES = [
   {
     id: 'perfumes',
     cardImage:
-      'https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=1200&q=85',
+      'https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=750&q=75',
     heroImage:
-      'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=1400&q=85',
+      'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=1200&q=80',
     title: {
       'ku-sorani': 'عەترەکان',
       'ku-badini': 'عەتر و بێهن',
@@ -196,9 +196,9 @@ export const CATEGORIES = [
   {
     id: 'watches',
     cardImage:
-      'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1200&q=85',
+      'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=750&q=75',
     heroImage:
-      'https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=1400&q=85',
+      'https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=1200&q=80',
     title: {
       'ku-sorani': 'کاتژمێرەکان',
       'ku-badini': 'دەمژمێر',
@@ -279,9 +279,9 @@ export const CATEGORIES = [
   {
     id: 'bags',
     cardImage:
-      'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1200&q=85',
+      'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=750&q=75',
     heroImage:
-      'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1400&q=85',
+      'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1200&q=80',
     title: {
       'ku-sorani': 'جانتاکان',
       'ku-badini': 'جانتا',
@@ -362,9 +362,9 @@ export const CATEGORIES = [
   {
     id: 'accessories',
     cardImage:
-      'https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=1200&q=85',
+      'https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=750&q=75',
     heroImage:
-      'https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=1400&q=85',
+      'https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=1200&q=80',
     title: {
       'ku-sorani': 'ئیکسسواراتەکان',
       'ku-badini': 'ئێکسسوارات',

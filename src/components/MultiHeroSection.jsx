@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ArrowDown, ArrowUpLeft, ArrowUpRight, Sparkles } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { CATEGORIES, HERO_SLIDES } from '../data/categories';
+import { buildUnsplashUrl } from '../utils/imageUrl';
 import './MultiHeroSection.scss';
 
 export default function MultiHeroSection({ onSelectCategory, onScrollToCatalog }) {
@@ -20,6 +21,7 @@ export default function MultiHeroSection({ onSelectCategory, onScrollToCatalog }
   const slidesText = t('hero.slides');
   const activeSlide = HERO_SLIDES[activeIndex];
   const activeSlideText = Array.isArray(slidesText) ? slidesText[activeIndex] : {};
+  const activeCategory = CATEGORIES.find((c) => c.id === activeSlide.categoryId);
   const ActionArrow = dir === 'rtl' ? ArrowUpLeft : ArrowUpRight;
 
   return (
@@ -30,15 +32,13 @@ export default function MultiHeroSection({ onSelectCategory, onScrollToCatalog }
       onMouseLeave={() => setIsPaused(false)}
     >
       <div className="vera-hero__backdrop" aria-hidden="true">
-        {HERO_SLIDES.map((slide, idx) => (
-          <img
-            key={slide.id}
-            src={slide.image}
-            alt=""
-            className="vera-hero__bg-img"
-            data-active={idx === activeIndex}
-          />
-        ))}
+        <img
+          key={activeSlide.id}
+          src={buildUnsplashUrl(activeSlide.image, 750, 60)}
+          alt=""
+          className="vera-hero__bg-img"
+          decoding="async"
+        />
         <div className="vera-hero__scrim" />
       </div>
 
@@ -78,18 +78,16 @@ export default function MultiHeroSection({ onSelectCategory, onScrollToCatalog }
 
         <div className="vera-hero__stage">
           <div className="vera-hero__feature-frame">
-            {HERO_SLIDES.map((slide, idx) => {
-              const cat = CATEGORIES.find((c) => c.id === slide.categoryId);
-              return (
-                <img
-                  key={slide.id}
-                  src={slide.image}
-                  alt={cat ? localize(cat.title) : ''}
-                  className="vera-hero__feature-img"
-                  data-active={idx === activeIndex}
-                />
-              );
-            })}
+            <img
+              key={activeSlide.id}
+              src={buildUnsplashUrl(activeSlide.image, 1200, 80)}
+              srcSet={`${buildUnsplashUrl(activeSlide.image, 750, 75)} 750w, ${buildUnsplashUrl(activeSlide.image, 1200, 80)} 1200w`}
+              sizes="(max-width: 64rem) 100vw, 55vw"
+              alt={activeCategory ? localize(activeCategory.title) : ''}
+              className="vera-hero__feature-img"
+              fetchPriority="high"
+              decoding="sync"
+            />
             <button
               type="button"
               className="vera-hero__stage-badge"
@@ -100,7 +98,7 @@ export default function MultiHeroSection({ onSelectCategory, onScrollToCatalog }
             </button>
           </div>
 
-          <div className="vera-hero__thumbs" role="tablist" aria-label={t('hero.slideLabel')}>
+          <div className="vera-hero__thumbs" role="group" aria-label={t('hero.slideLabel')}>
             {HERO_SLIDES.map((slide, idx) => {
               const cat = CATEGORIES.find((c) => c.id === slide.categoryId);
               const label = cat ? localize(cat.shortTitle) : '';
@@ -108,16 +106,17 @@ export default function MultiHeroSection({ onSelectCategory, onScrollToCatalog }
                 <button
                   key={slide.id}
                   type="button"
-                  role="tab"
-                  aria-selected={idx === activeIndex}
+                  aria-pressed={idx === activeIndex}
                   className="vera-hero__thumb-card"
                   data-active={idx === activeIndex}
                   onClick={() => setActiveIndex(idx)}
                 >
                   <img
-                    src={slide.image}
+                    src={buildUnsplashUrl(slide.image, 320, 70)}
                     alt={label}
                     className="vera-hero__thumb-img"
+                    loading="lazy"
+                    decoding="async"
                   />
                   <span className="vera-hero__thumb-overlay">
                     <span className="vera-hero__thumb-num">0{idx + 1}</span>

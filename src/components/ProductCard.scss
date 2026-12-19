@@ -218,6 +218,19 @@
     }
   }
 
+  &__title-btn {
+    padding: 0;
+    text-align: start;
+    color: inherit;
+    font: inherit;
+    width: 100%;
+    cursor: pointer;
+
+    &:hover {
+      color: $color-gold;
+    }
+  }
+
   &__subtitle {
     font-size: 0.84rem;
     color: $color-stone;

@@ -80,13 +80,12 @@ export default function MixedCatalog({ onInspectProduct }) {
       </div>
 
       <div className="vera-catalog__toolbar">
-        <div className="vera-catalog__filter-pills" role="tablist">
+        <div className="vera-catalog__filter-pills" role="group" aria-label={t('catalog.eyebrow')}>
           {filterPills.map((pill) => (
             <button
               key={pill.id}
               type="button"
-              role="tab"
-              aria-selected={filterKey === pill.id}
+              aria-pressed={filterKey === pill.id}
               className="vera-catalog__pill"
               data-active={filterKey === pill.id}
               data-deal={pill.id === 'deals'}

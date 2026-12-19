@@ -97,7 +97,12 @@ export default function CartDrawer() {
   };
 
   return (
-    <div className="vera-cart-root" data-open={isOpen} aria-hidden={!isOpen}>
+    <div
+      className="vera-cart-root"
+      data-open={isOpen}
+      aria-hidden={!isOpen}
+      inert={!isOpen}
+    >
       <div className="vera-cart-backdrop" onClick={closeCart} />
 
       <aside
@@ -331,6 +336,8 @@ export default function CartDrawer() {
                       src={entry.product.image}
                       alt={localize(entry.product.name)}
                       className="vera-cart-item__img"
+                      loading="lazy"
+                      decoding="async"
                     />
 
                     <div className="vera-cart-item__info">

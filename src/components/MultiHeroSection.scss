@@ -34,14 +34,8 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    opacity: 0;
-    transform: scale(1.06);
-    transition: opacity 0.9s $ease-luxury, transform 1.4s $ease-luxury;
-
-    &[data-active='true'] {
-      opacity: 0.48;
-      transform: scale(1);
-    }
+    opacity: 0.48;
+    animation: heroBgFade 0.8s $ease-luxury both;
   }
 
   &__scrim {
@@ -249,14 +243,8 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    opacity: 0;
-    transform: scale(1.04);
-    transition: opacity 0.7s $ease-luxury, transform 1s $ease-luxury;
-
-    &[data-active='true'] {
-      opacity: 1;
-      transform: scale(1);
-    }
+    opacity: 1;
+    animation: heroSlideFade 0.65s $ease-luxury both;
   }
 
   &__stage-badge {
@@ -392,5 +380,27 @@
     transform-origin: start;
     transform: scaleX(0);
     transition: transform $transition-smooth;
+  }
+}
+
+@keyframes heroSlideFade {
+  from {
+    opacity: 0.72;
+    transform: scale(1.035);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes heroBgFade {
+  from {
+    opacity: 0.28;
+    transform: scale(1.05);
+  }
+  to {
+    opacity: 0.48;
+    transform: scale(1);
   }
 }

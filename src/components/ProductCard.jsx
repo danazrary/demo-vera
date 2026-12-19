@@ -25,13 +25,6 @@ export default function ProductCard({ product, onInspect }) {
     <article
       className="vera-product-card"
       onClick={() => onInspect(product)}
-      tabIndex={0}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          onInspect(product);
-        }
-      }}
     >
       <div className="vera-product-card__media" data-cutout={Boolean(product.isCutout)}>
         <img
@@ -39,6 +32,7 @@ export default function ProductCard({ product, onInspect }) {
           alt={localize(product.name)}
           className="vera-product-card__img"
           loading="lazy"
+          decoding="async"
         />
 
         <div className="vera-product-card__badges">
@@ -72,7 +66,18 @@ export default function ProductCard({ product, onInspect }) {
           </div>
         </div>
 
-        <h3 className="vera-product-card__title">{localize(product.name)}</h3>
+        <h3 className="vera-product-card__title">
+          <button
+            type="button"
+            className="vera-product-card__title-btn"
+            onClick={(e) => {
+              e.stopPropagation();
+              onInspect(product);
+            }}
+          >
+            {localize(product.name)}
+          </button>
+        </h3>
         <p className="vera-product-card__subtitle">{localize(product.subtitle)}</p>
 
         <div className="vera-product-card__footer">

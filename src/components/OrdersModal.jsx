@@ -131,6 +131,7 @@ export default function OrdersModal() {
 
                     <div
                       className="vera-order-card__tracker"
+                      role="group"
                       aria-label={t('orders.statusLabel')}
                     >
                       {ORDER_STATUS_STEPS.map((stepKey, idx) => {
@@ -201,6 +202,8 @@ export default function OrdersModal() {
                             src={entry.image}
                             alt={localize(entry.name)}
                             className="vera-order-card__item-img"
+                            loading="lazy"
+                            decoding="async"
                           />
                           <div className="vera-order-card__item-info">
                             <strong>{localize(entry.name)}</strong>

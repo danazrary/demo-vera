@@ -210,6 +210,7 @@ export default function ProductDetailModal({ product, onClose }) {
                 src={product.image}
                 alt={localize(product.name)}
                 className="vera-modal__cutout-img"
+                decoding="async"
               />
             </button>
 
@@ -362,7 +363,11 @@ export default function ProductDetailModal({ product, onClose }) {
         </div>
 
         <div className="vera-modal__action-bar">
-          <div className="vera-modal__stepper" aria-label={t('modal.quantityLabel')}>
+          <div
+            className="vera-modal__stepper"
+            role="group"
+            aria-label={t('modal.quantityLabel')}
+          >
             <button
               type="button"
               className="vera-modal__step-btn"
